@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PMML version="4.2" xmlns="http://www.dmg.org/PMML-4_2">
+  <Header copyright="Pablo">
+    <Application name="KNIME" version="5.7.0"/>
+  </Header>
+  <DataDictionary numberOfFields="8">
+    <DataField name="Tamanho do motor (L)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="0.0" rightMargin="8.4"/>
+    </DataField>
+    <DataField name="Cavalos" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="10.0" rightMargin="2000.0"/>
+    </DataField>
+    <DataField name="0-60 MPH Tempo (segundos)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="1.8" rightMargin="6.5"/>
+    </DataField>
+    <DataField name="0-100 KM Tempo(Segundos)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="1.9" rightMargin="6.7"/>
+    </DataField>
+    <DataField name="Torque (kgfÂ·m)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="0.1" rightMargin="239.5"/>
+    </DataField>
+    <DataField name="Ano" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="2014.0" rightMargin="2023.0"/>
+    </DataField>
+    <DataField name="Torque (lb-ft)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="7.0" rightMargin="1732.0"/>
+    </DataField>
+    <DataField name="PreÃ§o (em Real)" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="142.5" rightMargin="29640.0"/>
+    </DataField>
+  </DataDictionary>
+  <ClusteringModel modelName="k-means" functionName="clustering" modelClass="centerBased" numberOfClusters="2">
+    <MiningSchema>
+      <MiningField name="Tamanho do motor (L)" invalidValueTreatment="asIs"/>
+      <MiningField name="Cavalos" invalidValueTreatment="asIs"/>
+      <MiningField name="0-100 KM Tempo(Segundos)" invalidValueTreatment="asIs"/>
+      <MiningField name="Torque (kgfÂ·m)" invalidValueTreatment="asIs"/>
+      <MiningField name="Ano" invalidValueTreatment="asIs"/>
+      <MiningField name="PreÃ§o (em Real)" invalidValueTreatment="asIs"/>
+    </MiningSchema>
+    <ComparisonMeasure kind="distance">
+      <squaredEuclidean/>
+    </ComparisonMeasure>
+    <ClusteringField field="Tamanho do motor (L)" compareFunction="absDiff"/>
+    <ClusteringField field="Cavalos" compareFunction="absDiff"/>
+    <ClusteringField field="0-100 KM Tempo(Segundos)" compareFunction="absDiff"/>
+    <ClusteringField field="Torque (kgfÂ·m)" compareFunction="absDiff"/>
+    <ClusteringField field="Ano" compareFunction="absDiff"/>
+    <ClusteringField field="PreÃ§o (em Real)" compareFunction="absDiff"/>
+    <Cluster name="cluster_0" size="79">
+      <Array n="6" type="real">4.574683544303798 1422.4810126582279 2.4835443037974683 158.7772151898734 2021.253164556962 15959.639240506329 </Array>
+    </Cluster>
+    <Cluster name="cluster_1" size="921">
+      <Array n="6" type="real">4.137133550488593 559.5016286644951 3.7398479913137717 67.61900108577625 2021.255157437568 998.7393485342028 </Array>
+    </Cluster>
+  </ClusteringModel>
+</PMML>
